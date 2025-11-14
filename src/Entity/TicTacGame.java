@@ -11,7 +11,7 @@ public class TicTacGame {
     public void setGameStatus(GameStatus gameStatus) {
         this.gameStatus = gameStatus;
     }
-    private  int winner;
+    private  Player winner;
     public String getId() {
         return id;
     }
@@ -27,10 +27,10 @@ public class TicTacGame {
     public GameStatus getGameStatus() {
         return gameStatus;
     }
-    public int getWinner() {
+    public Player getWinner() {
         return winner;
     }
-    public void setWinner(int winner) {
+    public void setWinner(Player winner) {
         this.winner = winner;
     }
     public TicTacGame(Player player1, Player player2, int size) {

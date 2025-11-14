@@ -21,9 +21,9 @@ public class Board {
         return size;
     }
 
-    public void setGridAt(int[] poistion, char symbol){
-        board[poistion[0]][poistion[1]] = new Grid(false);
-        board[poistion[0]][poistion[1]].setSymbol(symbol);
+    public void setGridAt(int[] position, char symbol){
+        board[position[0]][position[1]] = new Grid(false);
+        board[position[0]][position[1]].setSymbol(symbol);
     }
 
     

@@ -4,20 +4,43 @@ import java.util.Arrays;
 
 import Entity.GameStatus;
 import Entity.Grid;
+import Entity.Player;
 import Entity.TicTacGame;
 
 public class Validate {
-    public static boolean isValidMove(int[] poistion , TicTacGame game) {
+    public static boolean isValidMove(int[] position , TicTacGame game) {
+         return position[0] >=0 && position[0]<game.getBoard().getSize() 
+         &&  position[1] >=0 && position[1]<game.getBoard().getSize() ;
         
-         return poistion[0] >=0 && poistion[1]<game.getBoard().getSize() 
-         &&  poistion[1] >=0 && poistion[1]<game.getBoard().getSize() 
-         && game.getBoard().getBoard()[ poistion[0]][ poistion[1]]==null;
     }
 
-    public static boolean isGameOver(int[][] rowCount, int[][] colCount, int[] poistion, int playerId, int size) {
+    public static boolean isGridEmpty( TicTacGame game, int[] position){
+          return game.getBoard().getBoard()[ position[0]][ position[1]]==null;
+    }
+
+    public static boolean isGameOver(int[][] rowCount, int[][] colCount, int[] position, Player player, Grid[][] board) {
           System.out.println(Arrays.deepToString(colCount));
-           System.out.println(Arrays.deepToString(rowCount));
-         return rowCount[playerId][ poistion[0]] ==size || colCount[playerId][ poistion[1]] ==size ;
+          System.out.println(Arrays.deepToString(rowCount));
+          int size = board.length;
+          int x = position[0], y = position[1];
+          boolean leftToRight = true ;
+          for(int i=0; i<size; i++){
+               if(board[i][i]!=null && board[i][i].getSymbol()!=player.getSymbol()) {
+                    leftToRight = false;
+                    break;
+               }
+          }
+          boolean rightToLeft = true ;
+          int j =size-1;
+          for(int i=0; i<size; i++){
+               if(board[i][j]!=null && board[i][j--].getSymbol()!=player.getSymbol()) {
+                    rightToLeft = false;
+                    break;
+               }
+          }
+          
+         return leftToRight || rowCount[player.getId()][ position[0]] ==size || 
+                colCount[player.getId()][ position[1]] ==size || rightToLeft ;
         
     }
 
@@ -41,9 +64,7 @@ public class Validate {
           int sum = 0;
           sum +=Arrays.stream(colCount[0]).sum();
           sum+=Arrays.stream(colCount[1]).sum() ;
-          sum+=Arrays.stream(rowCount[0]).sum() ;
-          sum+=Arrays.stream(rowCount[1]).sum() ;
-          return sum==game.getBoard().getSize()*game.getBoard().getSize()*2;
+          return sum==game.getBoard().getSize()*game.getBoard().getSize();
     }
 
 }

@@ -50,22 +50,22 @@ gamerService
     set start   =  game size, player with symbol
     Queue - <player>
 
-    play game (poistion, player, 
+    play game (position, player, 
         if(!game.end)
             idValidMove()
                 bard[i][j]=Symbol
-                rowCount[playerId][poistion.x] +1
-                colCount[playerId][poistion.y] +1
+                rowCount[playerId][position.x] +1
+                colCount[playerId][position.y] +1
                 isgameOver(); game.end
         else{
             gameOver
         }
 
-    isgameOver(playerId, poistion.x, poistion.y){
-        retut rowCount[playerId][poistion.x] ==boar.size || rcolCount[playerId][poistion.y] ==boar.size 
+    isgameOver(playerId, position.x, position.y){
+        retut rowCount[playerId][position.x] ==boar.size || rcolCount[playerId][position.y] ==boar.size 
 
-    isValidMove(poistion){
-        retrun poistion.x >=0 && poistion.x<size &&  poistion.y >=0 && poistion.y<size 
+    isValidMove(position){
+        retrun position.x >=0 && position.x<size &&  position.y >=0 && position.y<size 
     }
 
     player1, player2 
